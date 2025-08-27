@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Daley Kerti - Handunnin og náttúruleg kerti</title>
+    <meta name="description" content="Náttúruleg, eiturefnalaus og handunnin kerti gerð af mæðgum á Selfossi. Hvert kerti er einstakt.">
+    <meta name="keywords" content="kerti, handunnin kerti, náttúruleg kerti, eiturefnalaus, Selfoss, Daley Kerti, mæðgur">
+    <meta name="author" content="Daley Kerti">
+
+    <!-- Open Graph Meta Tags (for social media sharing) -->
+    <meta property="og:title" content="Daley Kerti - Handunnin og náttúruleg kerti">
+    <meta property="og:description" content="Náttúruleg, eiturefnalaus og handunnin kerti gerð af mæðgum á Selfossi.">
+    <meta property="og:image" content="logo.jpg"> <!-- Make sure the logo.jpg is in the same folder -->
+    <link rel="icon" href="logo.jpg" type="image/jpeg">
+    <meta property="og:url" content="https://your-website-url.com"> <!-- Replace with your actual URL -->
+    <meta property="og:type" content="website">
+
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Dancing+Script:wght@700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom styles to extend Tailwind */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFF8F9; /* Soft pink background */
+            color: #5D4037; /* Soft brown text color */
+        }
+        html, body { height: 100%; }
+        body { margin: 0; }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .font-dancing-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Smooth scrolling behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Animation for elements fading in on scroll */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Custom button style */
+        .btn-primary {
+            background-color: #D87093;
+            color: white;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #C1547C;
+            transform: translateY(-2px);
+        }
+        
+        /* Mobile menu styles */
+        .mobile-menu {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        /* Simple floral border effect */
+        .floral-border {
+            position: relative;
+            padding: 2rem;
+            border: 1px solid #F0D9E0;
+        }
+        .floral-border::before, .floral-border::after {
+            content: '❀';
+            position: absolute;
+            font-size: 2rem;
+            color: #F0D9E0;
+        }
+        .floral-border::before {
+            top: -15px;
+            left: -15px;
+        }
+        .floral-border::after {
+            bottom: -15px;
+            right: -15px;
+            transform: rotate(180deg);
+        }
+
+        main {
+            position: relative;
+            overflow-x: clip; /* Prevents horizontal scroll from corner elements */
+        }
+
+        /* New Nav Button Style */
+        .nav-button {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px; /* pill shape */
+            transition: background-color 0.3s, color 0.3s;
+            font-weight: 500;
+            font-size: 1rem;
+            color: #5D4037; /* Soft brown text color */
+            text-align: center;
+        }
+        .nav-button:hover {
+            background-color: #F0D9E0; /* Light pink background on hover */
+        }
+        .nav-button.active {
+            background-color: #F0D9E0; /* Active state for nav highlighting */
+        }
+        .mobile-menu .nav-button {
+            display: block;
+            width: 100%;
+        }
+
+        .content-card {
+            position: relative;
+        }
+
+        .content-card::before, .content-card::after {
+            content: '❀';
+            position: absolute;
+            font-size: 1.5rem;
+            color: #F0D9E0;
+            opacity: 0.8;
+        }
+
+        .content-card::before {
+            top: 0.75rem;
+            left: 0.75rem;
+        }
+
+        .content-card::after {
+            bottom: 0.75rem;
+            right: 0.75rem;
+            transform: rotate(180deg);
+        }
+
+        #original-flower-divider {
+            opacity: 0.8; /* Keep it soft but visible */
+        }
+
+        .corner-decoration {
+            position: absolute;
+            width: 150px; /* Adjust size as needed */
+            height: auto;
+            z-index: 10;
+            opacity: 0.5;
+        }
+
+        .corner-top-left {
+            top: 100px; /* Adjust based on header height */
+            left: 20px;
+            transform: scaleY(-1); /* Flip vertically */
+        }
+
+        .corner-top-right {
+            top: 100px; /* Adjust based on header height */
+            right: 20px;
+            transform: scale(-1, -1); /* Flip both */
+        }
+
+        .corner-bottom-left {
+            bottom: 20px;
+            left: 20px;
+            transform: none; /* Original orientation */
+        }
+
+        .corner-bottom-right {
+            bottom: 20px;
+            right: 20px;
+            transform: scaleX(-1); /* Flip horizontally */
+        }
+
+
+        /* Subtle repeating flower background pattern */
+        .bg-flower-pattern {
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><rect width='120' height='120' fill='transparent'/><g opacity='0.45'><g transform='translate(60,60)'><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F6E3EA'/><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F2D4DF' transform='rotate(60)'/><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F6E3EA' transform='rotate(120)'/><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F2D4DF' transform='rotate(180)'/><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F6E3EA' transform='rotate(240)'/><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F2D4DF' transform='rotate(300)'/><circle cx='0' cy='0' r='4' fill='%23E7B4C8'/></g><g transform='translate(24,24) scale(0.7)'><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F6E3EA'/><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F2D4DF' transform='rotate(60)'/><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F6E3EA' transform='rotate(120)'/><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F2D4DF' transform='rotate(180)'/><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F6E3EA' transform='rotate(240)'/><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F2D4DF' transform='rotate(300)'/><circle cx='0' cy='0' r='3' fill='%23E7B4C8'/></g><g transform='translate(96,96) scale(0.55)'><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F6E3EA'/><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F2D4DF' transform='rotate(60)'/><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F6E3EA' transform='rotate(120)'/><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F2D4DF' transform='rotate(180)'/><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F6E3EA' transform='rotate(240)'/><ellipse cx='0' cy='18' rx='6' ry='14' fill='%23F2D4DF' transform='rotate(300)'/><circle cx='0' cy='0' r='2.5' fill='%23E7B4C8'/></g></g><g fill='none' stroke='%23F0D9E0' stroke-width='1'><path d='M0 60 H120' opacity='0.18'/><path d='M60 0 V120' opacity='0.18'/></g></svg>");
+            background-size: 120px 120px;
+            background-repeat: repeat;
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header and Navigation -->
+    <header class="bg-white/80 backdrop-blur-md fixed top-0 left-0 w-full z-50 shadow-sm border-b border-[#F0D9E0]">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#heim" class="flex items-center">
+                <!-- IMPORTANT: Make sure 'logo.jpg' is in the same folder as this HTML file -->
+                <img src="logo.jpg" alt="Daley Kerti Logo" class="h-16 w-auto" onerror="this.onerror=null;this.src='https://placehold.co/150x60/FFF8F9/5D4037?text=Daley+Kerti';">
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-2">
+                <a href="#heim" class="nav-button">Heim</a>
+                <a href="#um-okkur" class="nav-button">Um okkur</a>
+                <a href="#vorur" class="nav-button">Vörur</a>
+                <a href="#hafa-samband" class="nav-button">Hafa samband</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-700 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden mobile-menu transform -translate-x-full fixed top-0 left-0 h-full w-64 bg-white/95 backdrop-blur-lg shadow-lg z-50 p-6">
+            <nav class="flex flex-col space-y-4">
+                 <a href="#heim" class="nav-button mobile-nav-link">Heim</a>
+                <a href="#um-okkur" class="nav-button mobile-nav-link">Um okkur</a>
+                <a href="#vorur" class="nav-button mobile-nav-link">Vörur</a>
+                <a href="#hafa-samband" class="nav-button mobile-nav-link">Hafa samband</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Corner Decorations -->
+        <img src="newnewborder.png" alt="Corner Decoration" class="corner-decoration corner-top-left hidden md:block">
+        <img src="newnewborder.png" alt="Corner Decoration" class="corner-decoration corner-top-right hidden md:block">
+        <img src="newnewborder.png" alt="Corner Decoration" class="corner-decoration corner-bottom-left hidden md:block">
+        <img src="newnewborder.png" alt="Corner Decoration" class="corner-decoration corner-bottom-right hidden md:block">
+
+        <!-- Section 1: Heim (Home/Hero) -->
+        <section id="heim" class="text-center pt-32 md:pt-48 pb-16 md:pb-24">
+            <div class="relative z-10 p-6 scroll-animate text-[#5D4037]">
+                <h1 class="text-5xl md:text-7xl font-bold font-dancing-script">Velkomin til Daley kerti</h1>
+            </div>
+        </section>
+
+        <!-- Section 2: Um okkur (About Us) -->
+        <section id="um-okkur" class="pt-28 md:pt-36 pb-20 md:pb-32 bg-white scroll-mt-24">
+            <div class="container mx-auto px-6">
+                <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    <!-- Text -->
+                    <div class="order-2 md:order-1 scroll-animate">
+                        <h2 class="text-4xl md:text-5xl font-semibold mb-4">Sagan okkar</h2>
+                        <p class="text-lg text-[#6B4F4B] mb-6">Daley Kerti eru handunnin af mæðgum á Selfossi. Við trúum á einfaldleika, gæði og hlýju sem fyllir heimilið.</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#F0D9E0] text-[#5D4037]">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-7.25 7.25a1 1 0 01-1.414 0l-3-3a1 1 0 011.414-1.414l2.293 2.293 6.543-6.543a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                </span>
+                                <span class="text-[#5D4037]">Handunnið og unnið í litlu upplagi – hvert kerti er einstakt.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#F0D9E0] text-[#5D4037]">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-7.25 7.25a1 1 0 01-1.414 0l-3-3a1 1 0 011.414-1.414l2.293 2.293 6.543-6.543a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                </span>
+                                <span class="text-[#5D4037]">Hrein, eiturefnalaus hráefni fyrir mjúkan og hreinan bruna.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#F0D9E0] text-[#5D4037]">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-7.25 7.25a1 1 0 01-1.414 0l-3-3a1 1 0 011.414-1.414l2.293 2.293 6.543-6.543a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                                </span>
+                                <span class="text-[#5D4037]">Ástríða fyrir handverki og persónuleg þjónusta í hverri pöntun.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Image -->
+                    <div class="order-1 md:order-2 scroll-animate">
+                        <div class="overflow-hidden rounded-xl border border-[#F0D9E0] bg-white content-card">
+                            <img src="product4.jpg" alt="Handgerð kerti" class="w-full h-80 object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Skrefin og hrein hráefni (Process & Clean ingredients) -->
+        <section id="ferlid" class="py-20 md:py-28 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="max-w-5xl mx-auto text-center mb-12 md:mb-16 scroll-animate">
+                    <h2 class="text-4xl md:text-5xl font-semibold mb-4">Skrefin & hrein hráefni</h2>
+                    <p class="text-lg text-[#6B4F4B]">Vönduð handgerð framleiðsla með áherslu á gæði og öryggi.</p>
+                </div>
+
+                <!-- Steps -->
+                <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 md:gap-6 mb-14 md:mb-16">
+                    <!-- Step 1 -->
+                    <div class="scroll-animate rounded-xl border border-[#F0D9E0] bg-white p-5 text-center">
+                        <div class="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#F0D9E0] text-[#5D4037] font-semibold">1</div>
+                        <h3 class="font-medium mb-1">Val á hráefnum</h3>
+                        <p class="text-sm text-[#6B4F4B]">Veljum hrein, traust og rekjanleg hráefni.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="scroll-animate rounded-xl border border-[#F0D9E0] bg-white p-5 text-center" style="transition-delay:120ms;">
+                        <div class="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#F0D9E0] text-[#5D4037] font-semibold">2</div>
+                        <h3 class="font-medium mb-1">Bræðsla</h3>
+                        <p class="text-sm text-[#6B4F4B]">Vax brætt við lágt hitastig fyrir slétta áferð.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="scroll-animate rounded-xl border border-[#F0D9E0] bg-white p-5 text-center" style="transition-delay:240ms;">
+                        <div class="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#F0D9E0] text-[#5D4037] font-semibold">3</div>
+                        <h3 class="font-medium mb-1">Blanda ilm</h3>
+                        <p class="text-sm text-[#6B4F4B]">Ilmolíum bætt varlega við fyrir jafnan ilm.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="scroll-animate rounded-xl border border-[#F0D9E0] bg-white p-5 text-center" style="transition-delay:360ms;">
+                        <div class="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#F0D9E0] text-[#5D4037] font-semibold">4</div>
+                        <h3 class="font-medium mb-1">Hellum & hvílum</h3>
+                        <p class="text-sm text-[#6B4F4B]">Hellum í glös og leyfum kertum að harðna rólega.</p>
+                    </div>
+                    <!-- Step 5 -->
+                    <div class="scroll-animate rounded-xl border border-[#F0D9E0] bg-white p-5 text-center" style="transition-delay:480ms;">
+                        <div class="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#F0D9E0] text-[#5D4037] font-semibold">5</div>
+                        <h3 class="font-medium mb-1">Snyrting & gæðapróf</h3>
+                        <p class="text-sm text-[#6B4F4B]">Kveikur snyrtur, kerti merkt og prófuð vandlega.</p>
+                    </div>
+                </div>
+
+                <!-- Clean ingredients badges -->
+                <div class="max-w-4xl mx-auto text-center">
+                    <h3 class="text-2xl font-semibold mb-4">Hrein hráefni</h3>
+                    <p class="text-[#6B4F4B] mb-6">Við notum aðeins hráefni sem við treystum – fyrir hreinni bruna og betri upplifun.</p>
+                    <div class="flex flex-wrap items-center justify-center gap-3 md:gap-4">
+                        <span class="px-4 py-2 rounded-full border border-[#F0D9E0] bg-white text-sm">Plöntuvax</span>
+                        <span class="px-4 py-2 rounded-full border border-[#F0D9E0] bg-white text-sm">Ilmolíur án ftalata</span>
+                        <span class="px-4 py-2 rounded-full border border-[#F0D9E0] bg-white text-sm">Bómullarkveikur án blýs</span>
+                        <span class="px-4 py-2 rounded-full border border-[#F0D9E0] bg-white text-sm">Engin óþarfa litarefni</span>
+                        <span class="px-4 py-2 rounded-full border border-[#F0D9E0] bg-white text-sm">Vegan & cruelty-free</span>
+                        <span class="px-4 py-2 rounded-full border border-[#F0D9E0] bg-white text-sm">Handunnið á Selfossi</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Vörur (Products) -->
+        <section id="vorur" class="pt-16 md:pt-24 pb-20 md:pb-32 scroll-mt-24">
+            <div class="container mx-auto px-6">
+                <!-- Header row -->
+                <div class="mb-10 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-semibold mb-2">Vörur</h2>
+                        <p class="text-base md:text-lg text-[#6B4F4B]">Veldu uppáhalds kertið þitt.</p>
+                    </div>
+                    <div class="flex items-center gap-3 self-start md:self-auto">
+                        <label for="sort-vorur" class="text-sm text-gray-600">Raða eftir</label>
+                        <select id="sort-vorur" class="border border-gray-300 rounded-md px-3 py-2 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#F0D9E0]">
+                            <option>Valin</option>
+                            <option>Verð: lægra í hærra</option>
+                            <option>Verð: hærra í lægra</option>
+                            <option>Nýjast</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Product grid -->
+                <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4 md:gap-8">
+                    <!-- Product Card 1 -->
+                    <a href="#hafa-samband" class="group block text-center">
+                        <div class="overflow-hidden rounded-lg bg-white transition-shadow duration-300 shadow-sm hover:shadow-xl">
+                            <img src="product.jpg" alt="Vara 1" class="h-64 w-full object-cover transition-transform duration-300 group-hover:scale-105">
+                        </div>
+                        <div class="mt-4">
+                            <h3 class="text-lg font-semibold text-[#5D4037]">Vara 1</h3>
+                            <p class="mt-1 text-sm text-gray-500">Verð við fyrirspurn</p>
+                        </div>
+                    </a>
+
+                    <!-- Product Card 2 -->
+                    <a href="#hafa-samband" class="group block text-center">
+                        <div class="overflow-hidden rounded-lg bg-white transition-shadow duration-300 shadow-sm hover:shadow-xl">
+                            <img src="product2.jpg" alt="Vara 2" class="h-64 w-full object-cover transition-transform duration-300 group-hover:scale-105">
+                        </div>
+                        <div class="mt-4">
+                            <h3 class="text-lg font-semibold text-[#5D4037]">Vara 2</h3>
+                            <p class="mt-1 text-sm text-gray-500">Verð við fyrirspurn</p>
+                        </div>
+                    </a>
+
+                    <!-- Product Card 3 -->
+                    <a href="#hafa-samband" class="group block text-center">
+                        <div class="overflow-hidden rounded-lg bg-white transition-shadow duration-300 shadow-sm hover:shadow-xl">
+                            <img src="product3.jpg" alt="Vara 3" class="h-64 w-full object-cover transition-transform duration-300 group-hover:scale-105">
+                        </div>
+                        <div class="mt-4">
+                            <h3 class="text-lg font-semibold text-[#5D4037]">Vara 3</h3>
+                            <p class="mt-1 text-sm text-gray-500">Verð við fyrirspurn</p>
+                        </div>
+                    </a>
+
+                    <!-- Product Card 4 -->
+                    <a href="#hafa-samband" class="group block text-center">
+                        <div class="overflow-hidden rounded-lg bg-white transition-shadow duration-300 shadow-sm hover:shadow-xl">
+                            <img src="product4.jpg" alt="Vara 4" class="h-64 w-full object-cover transition-transform duration-300 group-hover:scale-105">
+                        </div>
+                        <div class="mt-4">
+                            <h3 class="text-lg font-semibold text-[#5D4037]">Vara 4</h3>
+                            <p class="mt-1 text-sm text-gray-500">Verð við fyrirspurn</p>
+                        </div>
+                    </a>
+
+                    <!-- Product Card 5 -->
+                    <a href="#hafa-samband" class="group block text-center">
+                        <div class="overflow-hidden rounded-lg bg-white transition-shadow duration-300 shadow-sm hover:shadow-xl">
+                            <img src="product5.jpg" alt="Vara 5" class="h-64 w-full object-cover transition-transform duration-300 group-hover:scale-105">
+                        </div>
+                        <div class="mt-4">
+                            <h3 class="text-lg font-semibold text-[#5D4037]">Vara 5</h3>
+                            <p class="mt-1 text-sm text-gray-500">Verð við fyrirspurn</p>
+                        </div>
+                    </a>
+
+                    <!-- Product Card 6 -->
+                    <a href="#hafa-samband" class="group block text-center">
+                        <div class="overflow-hidden rounded-lg bg-white transition-shadow duration-300 shadow-sm hover:shadow-xl">
+                            <img src="product6.jpg" alt="Vara 6" class="h-64 w-full object-cover transition-transform duration-300 group-hover:scale-105">
+                        </div>
+                        <div class="mt-4">
+                            <h3 class="text-lg font-semibold text-[#5D4037]">Vara 6</h3>
+                            <p class="mt-1 text-sm text-gray-500">Verð við fyrirspurn</p>
+                        </div>
+                    </a>
+
+                    <!-- Product Card 7 -->
+                    <a href="#hafa-samband" class="group block text-center">
+                        <div class="overflow-hidden rounded-lg bg-white transition-shadow duration-300 shadow-sm hover:shadow-xl">
+                            <img src="product7.jpg" alt="Vara 7" class="h-64 w-full object-cover transition-transform duration-300 group-hover:scale-105">
+                        </div>
+                        <div class="mt-4">
+                            <h3 class="text-lg font-semibold text-[#5D4037]">Vara 7</h3>
+                            <p class="mt-1 text-sm text-gray-500">Verð við fyrirspurn</p>
+                        </div>
+                    </a>
+                </div>
+                <!-- CTA -->
+                <div class="mt-16 text-center">
+                    <h3 class="text-2xl font-semibold">Sérpöntun eða spurningar?</h3>
+                    <p class="mt-2 text-gray-600">Ertu með séróskir eða viltu vita meira? Við erum hér til að hjálpa.</p>
+                    <a href="#hafa-samband" class="mt-6 inline-block btn-primary font-bold py-3 px-8 rounded-full text-lg shadow-lg">Hafa samband</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Hafa samband (Contact) -->
+        <section id="hafa-samband" class="pt-24 md:pt-28 pb-20 md:pb-32 bg-white scroll-mt-24">
+            <div class="container mx-auto px-6">
+                <div class="max-w-3xl mx-auto text-center scroll-animate">
+                    <div class="bg-white border border-[#F0D9E0] rounded-xl p-8 md:p-12 content-card">
+                        <h2 class="text-4xl md:text-5xl font-semibold mb-6">Hafðu samband</h2>
+                        <p class="text-xl leading-relaxed mb-8">
+                            Við tökum við pöntunum í gegnum einkaskilaboð á samfélagsmiðlum. Sendu okkur línu og við svörum eins fljótt og auðið er!
+                        </p>
+                        <!-- Contact Info -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10 text-center">
+                            <div>
+                                <h3 class="font-semibold text-lg mb-1">Heimilisfang</h3>
+                                <p class="text-gray-600">Sléttuvegur 1, 800 Selfoss</p>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg mb-1">Farsími</h3>
+                                <p class="text-gray-600">693 3293</p>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg mb-1">Netfang</h3>
+                                <p class="text-gray-600"><a href="mailto:torunnlilja@gmail.com" class="hover:underline">torunnlilja@gmail.com</a></p>
+                            </div>
+                        </div>
+                        <!-- Social Icons -->
+                        <div class="flex justify-center items-center space-x-6 mb-8">
+                            <a href="#" target="_blank" aria-label="Instagram" class="text-[#D87093] hover:text-[#C1547C] transition-colors">
+                                <span class="sr-only">Instagram</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-9 h-9">
+                                    <path d="M7 2c-2.757 0-5 2.243-5 5v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm10 2a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h10zm-5 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm4.5-.75a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"></path>
+                                </svg>
+                            </a>
+                            <a href="#" target="_blank" aria-label="Facebook" class="text-[#1877F2] hover:text-[#0f5dcf] transition-colors">
+                                <span class="sr-only">Facebook</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-9 h-9">
+                                    <path d="M22 12.073C22 6.477 17.523 2 11.927 2 6.33 2 1.853 6.477 1.853 12.073c0 5.06 3.685 9.257 8.5 10.02v-7.085H7.898V12.07h2.455V9.845c0-2.425 1.448-3.764 3.666-3.764 1.062 0 2.172.19 2.172.19v2.387h-1.224c-1.205 0-1.58.748-1.58 1.515v1.82h2.693l-.43 2.935h-2.263v7.085c4.815-.763 8.5-4.96 8.5-10.02z"></path>
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="flex justify-center space-x-6">
+                            <a href="#" target="_blank" class="btn-primary font-bold py-3 px-8 rounded-full text-lg shadow-lg inline-block">Senda á Instagram</a>
+                            <a href="#" target="_blank" class="btn-primary font-bold py-3 px-8 rounded-full text-lg shadow-lg inline-block">Senda á Facebook</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#F0D9E0] text-center py-6">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-center items-center space-x-5 mb-4">
+                <a href="#" target="_blank" aria-label="Instagram" class="text-gray-600 hover:text-[#D87093]">
+                    <span class="sr-only">Instagram</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                        <path d="M7 2c-2.757 0-5 2.243-5 5v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm10 2a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h10zm-5 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm4.5-.75a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"></path>
+                    </svg>
+                </a>
+                <a href="#" target="_blank" aria-label="Facebook" class="text-gray-600 hover:text-[#1877F2]">
+                    <span class="sr-only">Facebook</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                        <path d="M22 12.073C22 6.477 17.523 2 11.927 2 6.33 2 1.853 6.477 1.853 12.073c0 5.06 3.685 9.257 8.5 10.02v-7.085H7.898V12.07h2.455V9.845c0-2.425 1.448-3.764 3.666-3.764 1.062 0 2.172.19 2.172.19v2.387h-1.224c-1.205 0-1.58.748-1.58 1.515v1.82h2.693l-.43 2.935h-2.263v7.085c4.815-.763 8.5-4.96 8.5-10.02z"></path>
+                    </svg>
+                </a>
+            </div>
+            <p>&copy; 2024 Daley Kerti. Allur réttur áskilinn.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        // --- Mobile Menu Logic ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('-translate-x-full');
+        });
+        
+        // Close menu when a link is clicked
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                 mobileMenu.classList.add('-translate-x-full');
+            });
+        });
+
+        // --- Active Nav Link Highlighting ---
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a.nav-button');
+        
+        const activateNavLink = () => {
+            let index = sections.length;
+
+            while(--index && window.scrollY + 100 < sections[index].offsetTop) {}
+            
+            navLinks.forEach((link) => link.classList.remove('active'));
+            // Check if a corresponding link exists before adding the class
+            if (navLinks[index]) {
+                navLinks[index].classList.add('active');
+            }
+        };
+
+        // Initial check and on scroll
+        activateNavLink();
+        window.addEventListener('scroll', activateNavLink);
+
+
+        // --- Scroll Animation Logic ---
+        const scrollElements = document.querySelectorAll('.scroll-animate');
+
+        const elementInView = (el, dividend = 1) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return (
+                elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+            );
+        };
+
+        const displayScrollElement = (element) => {
+            element.classList.add('visible');
+        };
+
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => {
+                if (elementInView(el, 1.25)) {
+                    displayScrollElement(el);
+                }
+            });
+        };
+        
+        // Initial check
+        handleScrollAnimation();
+        window.addEventListener('scroll', handleScrollAnimation);
+
+    });
+    </script>
+</body>
+</html>
+
+
